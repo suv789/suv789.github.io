@@ -29,8 +29,10 @@ assert.match(
   'phone project actions should stack vertically'
 );
 
+const baseCss = css.split('@media (hover: hover)')[0];
+
 assert.doesNotMatch(
-  css,
+  baseCss,
   /\.btn:hover\s*\{[^}]*transform:\s*translateY\(-2px\)/s,
   'button hover transform should only apply to fine-pointer devices'
 );
