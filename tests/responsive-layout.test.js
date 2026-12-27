@@ -29,4 +29,10 @@ assert.match(
   'phone project actions should stack vertically'
 );
 
-console.log('Responsive project layout: 4 assertions passed');
+assert.doesNotMatch(
+  css,
+  /\.btn:hover\s*\{[^}]*transform:\s*translateY\(-2px\)/s,
+  'button hover transform should only apply to fine-pointer devices'
+);
+
+console.log('Responsive project layout: 5 assertions passed');

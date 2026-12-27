@@ -286,7 +286,6 @@ textarea:focus-visible {
 .btn:hover {
     background: var(--accent-color);
     color: var(--white-color);
-    transform: translateY(-2px);
 }
 
 .btn-secondary {
