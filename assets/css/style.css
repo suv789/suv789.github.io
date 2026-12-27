@@ -196,8 +196,10 @@ nav ul li a:hover::after {
 /* --- 5.5 Project Cards --- */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 40px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    width: 100%;
+    align-items: stretch;
 }
 
 .project-card {
@@ -205,19 +207,15 @@ nav ul li a:hover::after {
     border-radius: 5px;
     overflow: hidden;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
     display: flex;
     flex-direction: column;
-}
-
-.project-card:hover {
-    transform: translateY(-12px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    min-width: 0;
 }
 
 .project-card img {
     width: 100%;
-    height: 220px;
+    aspect-ratio: 16 / 10;
+    height: auto;
     object-fit: cover;
 }
 
@@ -226,6 +224,7 @@ nav ul li a:hover::after {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .project-card-content h3 {
@@ -245,6 +244,29 @@ nav ul li a:hover::after {
     display: flex;
     gap: 15px;
     margin-top: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .project-card {
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .project-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
 }
 
 .btn {
@@ -419,6 +441,11 @@ footer p {
 
 /* --- 9. Responsive Design --- */
 @media (max-width: 992px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
     .skills-table {
         grid-template-columns: 1fr 1fr;
     }
@@ -428,6 +455,12 @@ footer p {
 }
 
 @media (max-width: 768px) {
+    .container {
+        width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
     header h1 {
         font-size: 2.8rem;
     }
@@ -438,11 +471,18 @@ footer p {
     }
 
     #projects .container {
-        padding: 0 5px; 
+        padding-left: 16px;
+        padding-right: 16px;
     }
 
-    .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
+    nav ul {
+        flex-wrap: wrap;
+        row-gap: 4px;
+    }
+
+    nav ul li a {
+        display: block;
+        padding: 10px 14px;
     }
 
     .skills-table {
@@ -455,5 +495,47 @@ footer p {
         border-right: none;
         border-bottom: 1px solid #e9ecef;
         padding-bottom: 30px;
+    }
+}
+
+@media (max-width: 640px) {
+    .section {
+        padding: 70px 0;
+    }
+
+    .section h2 {
+        margin-bottom: 45px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .project-card-content {
+        padding: 24px 20px;
+    }
+
+    .project-card-content h3 {
+        font-size: 1.5rem;
+        overflow-wrap: anywhere;
+    }
+
+    .project-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .project-buttons .btn {
+        width: 100%;
+    }
+
+    .profile-photo {
+        width: 220px;
+        height: 220px;
+    }
+
+    .contact-form {
+        padding: 24px 18px;
     }
 }
