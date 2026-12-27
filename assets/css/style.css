@@ -27,6 +27,7 @@
 
 html {
     scroll-behavior: smooth;
+    font-size: 16px; /* Base font size for rem scaling */
 }
 
 body {
@@ -37,11 +38,29 @@ body {
     color: var(--dark-text-color);
 }
 
+/* Mobile-friendly container with responsive padding */
 .container {
     width: 90%;
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 15px;
+}
+
+/* Responsive typography using clamp() */
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+h2 {
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+}
+
+h3 {
+    font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+}
+
+.section h2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 a {
@@ -63,23 +82,23 @@ img {
 header {
     background: var(--primary-color);
     color: var(--white-color);
-    padding: 70px 0;
+    padding: 5rem 0; /* Reduced for mobile viewport */
     text-align: center;
 }
 
 header h1 {
     font-family: var(--font-heading);
-    font-size: 4rem;
+    font-size: clamp(2rem, 6vw, 3.5rem);
     font-weight: 700;
-    margin-bottom: 15px;
-    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
 }
 
 header p {
-    font-size: 1.3rem;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
     font-weight: 300;
     opacity: 0.9;
-    margin-bottom: 35px;
+    margin-bottom: 2.5rem;
 }
 
 /* --- 3.5 Social Icons --- */
